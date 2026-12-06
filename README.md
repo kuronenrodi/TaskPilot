@@ -1,27 +1,40 @@
-# TaskPilot 2.1.0 — Offline AI-assisted workflow planner
+# TaskPilot 2.1.1 — Offline-capable workflow planner
 
-TaskPilot turns a complex objective into an editable workflow. It includes local rules-based workflow generation, three specialist prompt profiles, a visual canvas, stage checklists, notes, manual external-AI handoff and local persistence.
+**Live application:** https://kuronenrodi.github.io/TaskPilot/
 
-## Project contents
+TaskPilot helps students and knowledge workers turn a complex objective into an editable, ordered workflow. It combines local rules-based plan generation, specialist prompt profiles, a visual canvas, progress tracking and a manual handoff to an external AI assistant.
 
-This GitHub repository currently contains the planning and documentation deliverables: the product requirements, task checklist, build status, design decisions, demo guide and testing record. The runnable application/source package is supplied separately as `TaskPilot_2.1.0.zip` for course submission; it is not embedded in this repository.
+## What it does
+- Creates a starting plan of 4–7 ordered stages from an objective and optional context.
+- Provides Project Manager, Research Analyst and Business Analyst prompt profiles.
+- Lets users edit stage instructions, checklists, notes, expected outputs and status.
+- Displays stages on a freeform canvas; moving a stage changes its visual position, not execution order.
+- Supports copying prompts for manual use with an external AI assistant and saving reviewed results.
+- Saves workflows in the current browser and supports JSON export and import for manual backup and transfer.
+- Runs as a standalone HTML application without Node.js, npm, API keys or paid API calls.
 
-## Capability boundaries
+## Important capability boundaries
+The built-in generator uses local rules-based logic. The specialist profiles are prompt templates, not autonomous agents. External AI use is manual: the user copies a prompt, submits it to the external service, reviews the response and brings useful results back into TaskPilot.
 
-- Workflow generation is rules-based and runs locally; it is not live LLM generation.
-- Project Manager, Research Analyst and Business Analyst are prompt profiles, not autonomous agents.
-- Claude use is manual: copy the prepared prompt, submit it yourself, review the response and paste the useful output back into TaskPilot.
-- No paid API, API key, account, cloud database or internet connection is required for core features.
-- Workflow data is stored in this browser's local storage. Export JSON backups regularly.
+There are no user accounts, cloud database, automatic cross-device synchronisation, autonomous AI execution or direct Claude control. Browser local storage is specific to the browser/device. Use JSON export and import to transfer a workflow manually.
+
+## Getting started
+1. Open the [live TaskPilot application](https://kuronenrodi.github.io/TaskPilot/).
+2. Create a workflow and enter a clear objective.
+3. Review and edit the generated stages.
+4. Select a stage to inspect its prompt, checklist and notes.
+5. Copy a prompt if you want to use an external AI assistant; review its response before saving useful output.
+6. Use **Export workflow** to download a JSON backup. Use **Import workflow** to restore or transfer a JSON file.
+
+The application is also available as `index.html` in this repository and can be opened locally in a modern browser.
 
 ## Documentation
+- [Product requirements](PRD.md)
+- [Build checklist](TASKS.md)
+- [Five-minute demo guide](docs/DEMO_GUIDE.md)
+- [Manual test record](docs/TEST_RESULTS.md)
+- [Architecture and design decisions](docs/DECISIONS_AND_EVIDENCE.md)
+- [Workflow diagram](docs/diagram.md)
 
-- [`PRD.md`](PRD.md) — product requirements and scope
-- [`TASKS.md`](TASKS.md) — implementation checklist
-- [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) — five-minute demo sequence
-- [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md) — automated checks and pending manual browser acceptance
-- [`docs/DECISIONS_AND_EVIDENCE.md`](docs/DECISIONS_AND_EVIDENCE.md) — architecture and scope decisions
-
-## Validation status
-
-Automated checks passed on the local project. Manual Chrome/Edge acceptance remains pending; see `docs/TEST_RESULTS.md`. Do not interpret automated checks as proof of browser interaction acceptance.
+## Release
+Current release: **2.1.1**. The repository's `index.html` is the deployed standalone application.
