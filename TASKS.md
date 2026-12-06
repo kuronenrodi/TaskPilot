@@ -1,16 +1,22 @@
-# TaskPilot build checklist
+# TaskPilot build checklist — v2.1.1
 
 - [x] Define product scope and no-paid-API constraint.
 - [x] Implement local rules-based workflow generation (4–7 stages).
 - [x] Add Project Manager, Research Analyst and Business Analyst prompt profiles.
-- [x] Implement workflow canvas and right-side stage inspector.
+- [x] Implement workflow canvas and stage inspector.
 - [x] Keep visual node position separate from execution order.
 - [x] Add stage editing, status, checklist, notes and saved output.
-- [x] Add manual Claude prompt handoff.
-- [x] Add continue workflow, duplicate, import and export.
+- [x] Add manual external-AI prompt handoff.
+- [x] Add workflow duplication and deletion.
+- [x] Add JSON export and import.
 - [x] Persist workflow data in browser local storage.
 - [x] Build standalone no-install HTML edition.
-- [x] Add project check and automated tests.
-- [x] Prepare five-minute demo guide and presentation scenario.
-- [ ] Complete manual Chrome/Edge acceptance checklist on the actual demo machine.
-- [ ] Capture final classroom demo screenshots after manual acceptance.
+- [x] Publish the application through GitHub Pages.
+- [x] Manually verify core workflow creation, editing, progress, persistence and export.
+- [x] User-confirmed import test and phone test.
+- [x] Update release documentation for v2.1.1.
+
+## Before final classroom presentation
+- [ ] Capture clean screenshots from the live deployed version.
+- [ ] Rehearse the five-minute demonstration once without interruption.
+- [ ] Keep a sample JSON backup available in case the live demo needs a reset.
