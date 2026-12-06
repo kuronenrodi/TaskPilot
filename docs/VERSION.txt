@@ -1,3 +1,4 @@
-TaskPilot 2.1.0
-Offline-first release
+TaskPilot 2.1.1
+Offline-capable standalone release
+JSON import and export
 No paid API dependency
