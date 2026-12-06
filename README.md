@@ -1,14 +1,12 @@
 # TaskPilot 2.1.0 — Offline AI-assisted workflow planner
 
-TaskPilot turns a complex objective into an editable, ordered workflow. It includes a local rules-based workflow generator, three specialist prompt profiles, a visual canvas, stage checklists, notes, manual external-AI handoff, local persistence and JSON backups.
+TaskPilot turns a complex objective into an editable workflow. It includes local rules-based workflow generation, three specialist prompt profiles, a visual canvas, stage checklists, notes, manual external-AI handoff and local persistence.
 
-## Run the application
+## Project contents
 
-The complete browser-ready edition is provided in [`TaskPilot_Application_Source.zip`](TaskPilot_Application_Source.zip). Extract it and open `index.html` in Chrome or Edge, or use Node.js 20+ and run `npm start`.
+This GitHub repository currently contains the planning and documentation deliverables: the product requirements, task checklist, build status, design decisions, demo guide and testing record. The runnable application/source package is supplied separately as `TaskPilot_2.1.0.zip` for course submission; it is not embedded in this repository.
 
-The repository also includes the product requirements, demo guide, test record and workflow diagram. The full packaged submission, including the visual PNG diagram and previews, is available separately as TaskPilot 2.1.0.
-
-## Important capability boundaries
+## Capability boundaries
 
 - Workflow generation is rules-based and runs locally; it is not live LLM generation.
 - Project Manager, Research Analyst and Business Analyst are prompt profiles, not autonomous agents.
@@ -16,6 +14,14 @@ The repository also includes the product requirements, demo guide, test record a
 - No paid API, API key, account, cloud database or internet connection is required for core features.
 - Workflow data is stored in this browser's local storage. Export JSON backups regularly.
 
-## Validation
+## Documentation
 
-Run `npm run check` and `npm test` from the extracted source directory. See [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md) for what has and has not been verified.
+- [`PRD.md`](PRD.md) — product requirements and scope
+- [`TASKS.md`](TASKS.md) — implementation checklist
+- [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) — five-minute demo sequence
+- [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md) — automated checks and pending manual browser acceptance
+- [`docs/DECISIONS_AND_EVIDENCE.md`](docs/DECISIONS_AND_EVIDENCE.md) — architecture and scope decisions
+
+## Validation status
+
+Automated checks passed on the local project. Manual Chrome/Edge acceptance remains pending; see `docs/TEST_RESULTS.md`. Do not interpret automated checks as proof of browser interaction acceptance.
