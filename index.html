@@ -70,6 +70,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#0
 .stage-edit-label{display:block;color:#8290a4;font-size:9px;font-weight:700;margin:9px 0 5px}.stage-edit-input{display:block;width:100%;border:1px solid #e1e6ee;border-radius:8px;background:#fff;color:#34435a;padding:9px 10px;font-size:10px;line-height:1.5}.stage-edit-input:focus{outline:3px solid #007aff20;border-color:#80b8f5}.stage-edit-section .note-actions{margin-top:8px}.stage-state-actions #deleteStage{color:#a24d4d;border-color:#efdede}.stage-state-actions #deleteStage:hover{background:#fff7f7;border-color:#e7bcbc}
 
 </style>
+<style>.welcome-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.welcome-actions .import-workflow-label{white-space:nowrap}@media(max-width:700px){.welcome-actions{width:100%}.welcome-actions>*{flex:1;text-align:center;justify-content:center}}</style>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -101,7 +102,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#0
         <div class="page-wrap">
           <div class="welcome-row">
             <div><div class="eyebrow">YOUR WORKSPACE</div><h1>Good work starts with a <span>clear plan.</span></h1><p class="page-subtitle">Turn a complex objective into a workflow you can actually move through.</p></div>
-            <button class="primary-btn" id="heroCreate"><span>＋</span> Create workflow</button>
+            <div class="welcome-actions"><label class="secondary-btn small import-workflow-label" for="importWorkflowInput">↑ Import workflow</label><button class="primary-btn" id="heroCreate"><span>＋</span> Create workflow</button></div>
           </div>
 
           <div class="hero-card">
@@ -123,14 +124,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#0
 
           <div class="section-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recent workflows</h2></div><button class="text-btn" id="seeAll">View all <span>→</span></button></div>
           <div class="workflow-grid" id="recentWorkflows"><div class="empty-card"><div class="empty-icon">✦</div><h3>Your next idea starts here</h3><p>Create your first workflow and turn a big objective into manageable steps.</p><button class="secondary-btn" id="emptyCreate">Create your first workflow</button></div></div>
-          <footer class="app-footer"><span>TaskPilot <b>·</b> Make progress, one stage at a time.</span><span>Prototype v2.1 · Offline edition</span></footer>
+          <footer class="app-footer"><span>TaskPilot <b>·</b> Make progress, one stage at a time.</span><span>Prototype v2.1.1 · Offline edition</span></footer>
         </div>
       </section>
 
       <section class="view" id="workflowsView">
         <div class="page-wrap narrow-wrap">
           <div class="list-header"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>My workflows</h1><p class="page-subtitle">Every objective, organised into a plan.</p></div><button class="primary-btn" id="listCreate"><span>＋</span> New workflow</button></div>
-          <div class="list-toolbar"><div class="search-box"><span>⌕</span><input id="workflowSearch" type="search" placeholder="Search workflows..." aria-label="Search workflows" /></div><div class="list-tools"><label class="secondary-btn small import-workflow-label" for="importWorkflowInput">↑ Import workflow</label><input id="importWorkflowInput" type="file" accept=".json,.taskpilot.json,application/json" hidden><span class="result-count" id="resultCount">0 workflows</span></div></div>
+          <div class="list-toolbar"><div class="search-box"><span>⌕</span><input id="workflowSearch" type="search" placeholder="Search workflows..." aria-label="Search workflows" /></div><div class="list-tools"><label class="secondary-btn small import-workflow-label" for="importWorkflowInput">↑ Import workflow</label><span class="result-count" id="resultCount">0 workflows</span></div></div>
           <div class="all-workflows-list" id="allWorkflows"></div>
         </div>
       </section>
@@ -196,10 +197,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#0
       </section>
 
       <section class="view" id="aboutView">
-        <div class="page-wrap narrow-wrap"><button class="back-link" id="backAbout">← Back</button><div class="eyebrow">ABOUT THIS PROTOTYPE</div><h1>How TaskPilot works</h1><p class="page-subtitle">TaskPilot turns an objective into a structured workflow with selectable agent profiles, editable prompts, stage checklists, notes and progress history.</p><div class="about-card"><h3>Workflow generation</h3><p>TaskPilot uses a built-in rules-based workflow generator. It does not require an API key, paid service or internet connection to create and manage workflows. Its specialist profiles prepare focused prompts for you to use with an external AI assistant.</p><h3>Specialist profiles</h3><p>Choose a default specialist for the workflow, then override the agent on individual stages. TaskPilot adds the selected role instructions to each copied prompt. You can hand the prompt to Claude and review the response before updating workflow progress.</p><h3>Your data</h3><p>Workflows are stored in this browser using local storage. Export a workflow backup to move it between browsers or devices; automatic cloud sync is not included. Clearing browser data may remove saved workflows.</p></div></div>
+        <div class="page-wrap narrow-wrap"><button class="back-link" id="backAbout">← Back</button><div class="eyebrow">ABOUT THIS PROTOTYPE</div><h1>How TaskPilot works</h1><p class="page-subtitle">TaskPilot turns an objective into a structured workflow with selectable agent profiles, editable prompts, stage checklists, notes and progress history.</p><div class="about-card"><h3>Workflow generation</h3><p>TaskPilot uses a built-in rules-based workflow generator. It does not require an API key, paid service or internet connection to create and manage workflows. Its specialist profiles prepare focused prompts for you to use with an external AI assistant.</p><h3>Specialist profiles</h3><p>Choose a default specialist for the workflow, then override the agent on individual stages. TaskPilot adds the selected role instructions to each copied prompt. You can hand the prompt to Claude and review the response before updating workflow progress.</p><h3>Your data</h3><p>Workflows are stored in this browser using local storage. Export a workflow backup and import that JSON file in another browser or device to transfer it manually; automatic cloud sync is not included. Clearing browser data may remove saved workflows.</p></div></div>
       </section>
     </main>
   </div>
+  <input id="importWorkflowInput" type="file" accept=".json,.taskpilot.json,application/json" hidden>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="modal-backdrop" id="confirmModal" hidden><div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-icon">!</div><h3 id="modalTitle">Delete this workflow?</h3><p>This action cannot be undone. The workflow and its saved progress will be removed from this browser.</p><div class="modal-actions"><button class="secondary-btn" id="cancelDelete">Cancel</button><button class="danger-btn" id="confirmDelete">Delete workflow</button></div></div></div>
   <script>
