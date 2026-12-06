@@ -1,0 +1,3 @@
+TaskPilot 2.1.0
+Offline-first release
+No paid API dependency
